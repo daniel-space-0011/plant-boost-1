@@ -1,0 +1,90 @@
+{%- capture pb_product_url -%}{% render 'primary-product-url' %}{%- endcapture -%}
+<section class="pb-home-hero">
+  <div class="pb-container pb-home-hero__grid">
+    <div class="pb-home-hero__copy">
+      <div class="pb-rating-row">
+        <span class="pb-stars" aria-label="Rated 4.9 out of 5 stars">★★★★★</span>
+        <span class="pb-rating-text">4.9/5 · Loved by <strong>5,000+ home gardeners</strong></span>
+      </div>
+
+      <p class="pb-eyebrow">100% Organic Dual-Action Liquid Nutrition</p>
+      <h1 class="pb-home-hero__title">{{ section.settings.heading }}</h1>
+      <p class="pb-home-hero__subtitle">{{ section.settings.subheading }}</p>
+
+      <div class="pb-home-hero__cta-row">
+        <a href="{{ section.settings.product_url | default: pb_product_url }}" class="pb-btn pb-btn--primary" data-pb-product-link>
+          {{ section.settings.primary_cta | default: 'Shop Complete Growth Combo' }}
+        </a>
+        <a href="#reels" class="pb-btn pb-btn--ghost">Watch Real Results</a>
+      </div>
+
+      <div class="pb-home-hero__metrics">
+        <div>
+          <strong>7–10 Days*</strong>
+          <span>Visible new leaves</span>
+        </div>
+        <div>
+          <strong>100 Litres</strong>
+          <span>Per combo pack</span>
+        </div>
+        <div>
+          <strong>100% Organic</strong>
+          <span>Safe for home &amp; herbs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pb-home-hero__visual">
+      <a href="{{ section.settings.product_url | default: pb_product_url }}" class="pb-home-hero__card" data-pb-product-link aria-label="View PlantBoost Complete Growth Combo">
+        <img
+          src="{{ 'plantboost-combo-hero.jpg' | asset_url }}"
+          alt="PlantBoost Complete Growth Combo — Micronutrients Booster and Liquid Seaweed Extract"
+          loading="eager"
+        >
+        <div class="pb-home-hero__floating">
+          <div>
+            <span class="pb-floating-label">Best Seller Combo</span>
+            <strong>Complete Growth Combo (2 × 500 ml)</strong>
+          </div>
+          <span class="pb-floating-price">₹699 <del>₹899</del></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Stronger plants. Visible results in 7–10 days."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Revive yellowing leaves, deepen root networks, and unlock lush blooms with our clean dual-bottle Micronutrients & Liquid Seaweed system."
+    },
+    {
+      "type": "url",
+      "id": "product_url",
+      "label": "Primary product link"
+    },
+    {
+      "type": "text",
+      "id": "primary_cta",
+      "label": "Primary CTA text",
+      "default": "Shop Complete Growth Combo"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Hero"
+    }
+  ]
+}
+{% endschema %}

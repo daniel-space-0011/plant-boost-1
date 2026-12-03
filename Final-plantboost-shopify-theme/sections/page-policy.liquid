@@ -1,0 +1,86 @@
+<section class="pb-page-hero pb-page-hero--compact">
+  <div class="pb-container pb-page-hero__inner">
+    <p class="pb-eyebrow">PlantBoost Store Policies</p>
+    <h1 class="pb-home-hero__title">
+      {% case section.settings.policy_type %}
+        {% when 'privacy' %}Privacy Policy
+        {% when 'refund' %}Return &amp; Refund Policy
+        {% when 'shipping' %}Shipping &amp; Delivery Policy
+        {% else %}{{ page.title | default: 'Store Policy' }}
+      {% endcase %}
+    </h1>
+    <p class="pb-lead">Last updated: December 2026 · Questions? Email <a href="mailto:{{ settings.support_email | default: 'care@plantboost.store' }}">{{ settings.support_email | default: 'care@plantboost.store' }}</a></p>
+  </div>
+</section>
+
+<section class="pb-section">
+  <div class="pb-container pb-policy-doc">
+    {% if page.content != blank %}
+      <div class="pb-prose">{{ page.content }}</div>
+    {% elsif section.settings.policy_type == 'privacy' %}
+      <div class="pb-prose">
+        <h2>1. Information We Collect</h2>
+        <p>When you browse PlantBoost or place an order, we collect only the information needed to process your purchase and support your plants: your name, shipping address, phone number, email address, and payment confirmation details processed securely by Shopify Payments / authorized UPI &amp; card gateways.</p>
+
+        <h2>2. How We Use Your Information</h2>
+        <ul>
+          <li>Fulfill, pack, and dispatch your PlantBoost orders and provide tracking updates.</li>
+          <li>Send dosage reminders, seasonal care tips, and refill offers like <code>GROW15</code> only when you opt in to the PlantCare Retention Club.</li>
+          <li>Respond quickly to customer care requests and 30-day guarantee inquiries.</li>
+        </ul>
+
+        <h2>3. Data Sharing &amp; Security</h2>
+        <p>We never sell or rent your personal data. Information is shared strictly with essential fulfillment partners (courier carriers and payment processors) over encrypted HTTPS connections hosted on Shopify infrastructure.</p>
+
+        <h2>4. Your Rights &amp; Opt-Out</h2>
+        <p>You may unsubscribe from PlantCare Club emails at any time using the link in any email, or contact <a href="mailto:care@plantboost.store">care@plantboost.store</a> to update or delete your customer record.</p>
+      </div>
+    {% elsif section.settings.policy_type == 'refund' %}
+      <div class="pb-prose">
+        <h2>30-Day Happy Plant Guarantee</h2>
+        <p>We stand behind the quality of every bottle of <strong>PlantBoost Micronutrients Booster</strong> and <strong>Liquid Seaweed Extract</strong>. If your order arrives damaged, leaked, or if you are not satisfied after following our 7–10 day feeding routine, we will make it right.</p>
+
+        <h2>1. Damaged or Leaked Deliveries</h2>
+        <p>Please share a quick photo of the package and bottle within <strong>48 hours of delivery</strong> at <a href="mailto:care@plantboost.store">care@plantboost.store</a> with your order number. We ship a free replacement immediately at zero extra cost.</p>
+
+        <h2>2. Returns &amp; Eligibility</h2>
+        <ul>
+          <li>Unopened bottles in original condition are eligible for return within <strong>30 days</strong> of delivery.</li>
+          <li>First-time Complete Growth Combo buyers covered by our 30-day guarantee can contact support for guidance or a resolution if no improvement is seen after consistent weekly use.</li>
+        </ul>
+
+        <h2>3. Refund Timeline</h2>
+        <p>Once approved, prepaid order refunds are credited back to your original payment method (UPI, card, or bank account) within <strong>5–7 business days</strong>. Cash-on-Delivery (COD) refunds are transferred via UPI or bank transfer after confirmation.</p>
+      </div>
+    {% else %}
+      <div class="pb-prose">
+        <h2>Shipping &amp; Dispatch</h2>
+        <p>Orders placed before 2:00 PM IST are dispatched within 24 business hours. Delivery typically takes 3–6 business days across India. Orders over ₹499 qualify for free express shipping.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Policy Document",
+  "settings": [
+    {
+      "type": "select",
+      "id": "policy_type",
+      "label": "Default policy content",
+      "default": "privacy",
+      "options": [
+        { "value": "privacy", "label": "Privacy Policy" },
+        { "value": "refund", "label": "Return & Refund Policy" },
+        { "value": "shipping", "label": "Shipping Policy" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Policy Document"
+    }
+  ]
+}
+{% endschema %}

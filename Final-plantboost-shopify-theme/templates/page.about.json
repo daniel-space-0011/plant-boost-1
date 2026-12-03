@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "about_main": {
+      "type": "page-about",
+      "settings": {}
+    },
+    "why_buy": {
+      "type": "home-why-buy",
+      "settings": {}
+    },
+    "newsletter_retention": {
+      "type": "newsletter-retention",
+      "settings": {}
+    }
+  },
+  "order": [
+    "about_main",
+    "why_buy",
+    "newsletter_retention"
+  ]
+}

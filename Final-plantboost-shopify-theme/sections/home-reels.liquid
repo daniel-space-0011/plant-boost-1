@@ -1,0 +1,157 @@
+{%- capture pb_product_url -%}{% render 'primary-product-url' %}{%- endcapture -%}
+<section id="reels" class="pb-section pb-section--alt">
+  <div class="pb-container">
+    <div class="pb-section-head pb-section-head--split">
+      <div>
+        <p class="pb-eyebrow">Watch Real Transformations</p>
+        <h2 class="pb-h2">{{ section.settings.heading | default: 'PlantBoost in action.' }}</h2>
+        <p class="pb-lead">{{ section.settings.subheading | default: 'Short clips from real balconies and indoor plant corners — see recovery, mixing routines, and new leaf flushes.' }}</p>
+      </div>
+      <span class="pb-pill pb-pill--organic">6 Customer Reels</span>
+    </div>
+
+    <div class="pb-reels-grid" role="list">
+      {% assign reel_images = 'plantboost-combo-hero.jpg,plantboost-recovery-syngonium.jpg,plantboost-balcony-diff.jpg,plantboost-symptoms.jpg,plantboost-ingredients.jpg,plantboost-community.jpg' | split: ',' %}
+      {% assign reel_titles = 'PlantBoost Complete Growth Combo|7-Day Syngonium Comeback|Bare Stem to Lush Balcony|Fixing Yellow Leaves & Weak Blooms|5 ml Mixing Routine|Why 5,000+ Swear By It' | split: '|' %}
+      {% assign reel_views = '42.8K|31.4K|28.9K|19.2K|24.6K|56.1K' | split: '|' %}
+      {% assign reel_videos = 'https://drive.google.com/file/d/1X5HPn2YsEYSa5TPCUyO4OPHU78SKH-lL/view?usp=sharing|https://drive.google.com/file/d/1qkihkcC_BBK6EmLap5D2BdgA0dMstlc1/view?usp=sharing|https://drive.google.com/file/d/1MNFEnZjQY95Qt_oLTC1j0iO0HCDImDtP/view?usp=sharing|https://drive.google.com/file/d/13X2iZ03SJak2-fnA_OjwmMD40BqfZeIf/view?usp=sharing||' | split: '|' %}
+      {% assign reel_notes = 'Watch the dual-bottle Micronutrients & Liquid Seaweed system in action for greener leaves and faster recovery.|See how dull, drooping Syngonium leaves bounced back with weekly seaweed + micronutrient feeding.|Real balcony transformation showing dense new shoots emerging from bare winter stems.|How Iron, Boron, Zinc, and Alginic Acid target yellowing leaves and sparse blooms fast.|Shake, dilute 5 ml of each bottle in 1 L of water, and water soil every 7–10 days.|Meet home gardeners across India thriving with PlantBoost.' | split: '|' %}
+
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          <article class="pb-reel-card" role="listitem" {{ block.shopify_attributes }}>
+            <button
+              type="button"
+              class="pb-reel-card__trigger"
+              data-pb-reel-open
+              data-reel-title="{{ block.settings.title | escape }}"
+              data-reel-note="{{ block.settings.caption | escape }}"
+              data-reel-img="{% if block.settings.poster != blank %}{{ block.settings.poster | image_url: width: 900 }}{% else %}{{ reel_images[forloop.index0] | default: 'plantboost-combo-hero.jpg' | asset_url }}{% endif %}"
+              data-reel-video="{{ block.settings.video_url | escape }}"
+            >
+              {% if block.settings.poster != blank %}
+                <img src="{{ block.settings.poster | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+              {% else %}
+                <img src="{{ reel_images[forloop.index0] | default: 'plantboost-combo-hero.jpg' | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+              {% endif %}
+              {% if block.settings.video_url != blank %}
+                <span class="pb-reel-card__badge">Video Reel</span>
+              {% endif %}
+              <span class="pb-reel-card__play" aria-hidden="true">&#9654;</span>
+              <span class="pb-reel-card__overlay">
+                <span class="pb-reel-card__views">{{ block.settings.views | default: '24K views' }}</span>
+                <strong>{{ block.settings.title }}</strong>
+              </span>
+            </button>
+          </article>
+        {% endfor %}
+      {% else %}
+        {% for img in reel_images %}
+          <article class="pb-reel-card" role="listitem">
+            <button
+              type="button"
+              class="pb-reel-card__trigger"
+              data-pb-reel-open
+              data-reel-title="{{ reel_titles[forloop.index0] }}"
+              data-reel-note="{{ reel_notes[forloop.index0] }}"
+              data-reel-img="{{ img | asset_url }}"
+              data-reel-video="{{ reel_videos[forloop.index0] }}"
+            >
+              <img src="{{ img | asset_url }}" alt="{{ reel_titles[forloop.index0] }}" loading="lazy">
+              {% if reel_videos[forloop.index0] != blank %}
+                <span class="pb-reel-card__badge">Video Reel</span>
+              {% endif %}
+              <span class="pb-reel-card__play" aria-hidden="true">&#9654;</span>
+              <span class="pb-reel-card__overlay">
+                <span class="pb-reel-card__views">{{ reel_views[forloop.index0] }} views</span>
+                <strong>{{ reel_titles[forloop.index0] }}</strong>
+              </span>
+            </button>
+          </article>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Reel Lightbox Modal -->
+  <div class="pb-reel-modal" data-pb-reel-modal hidden role="dialog" aria-modal="true" aria-label="Customer Reel Preview">
+    <div class="pb-reel-modal__backdrop" data-pb-reel-close></div>
+    <div class="pb-reel-modal__panel">
+      <button type="button" class="pb-reel-modal__close" data-pb-reel-close aria-label="Close reel">&times;</button>
+      <div class="pb-reel-modal__media" data-pb-reel-media>
+        <img src="" alt="" data-pb-reel-img>
+      </div>
+      <div class="pb-reel-modal__body">
+        <div class="pb-reel-modal__meta-row">
+          <span class="pb-pill pb-pill--organic">Real Customer Story</span>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="pb-reel-modal__ext" data-pb-reel-ext hidden>Open video &#8599;</a>
+        </div>
+        <h3 data-pb-reel-title></h3>
+        <p data-pb-reel-note></p>
+        <a href="{{ pb_product_url }}" class="pb-btn pb-btn--primary pb-btn--full" data-pb-product-link>Shop Complete Growth Combo &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Reels Showcase",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "PlantBoost in action."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Short clips from real balconies and indoor plant corners — see recovery, mixing routines, and new leaf flushes."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "reel",
+      "name": "Reel Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Reel cover image"
+        },
+        {
+          "type": "text",
+          "id": "video_url",
+          "label": "Public Video URL (Google Drive, YouTube, or MP4)",
+          "info": "Paste a public Google Drive link (https://drive.google.com/file/d/.../view), YouTube/Shorts URL, or direct .mp4 URL."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Reel title",
+          "default": "7-Day Syngonium Comeback"
+        },
+        {
+          "type": "text",
+          "id": "views",
+          "label": "View label",
+          "default": "42.8K views"
+        },
+        {
+          "type": "textarea",
+          "id": "caption",
+          "label": "Story / caption",
+          "default": "Watch how weekly seaweed + micronutrient feeding revived drooping leaves."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Reels Showcase"
+    }
+  ]
+}
+{% endschema %}

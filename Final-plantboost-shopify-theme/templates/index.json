@@ -1,0 +1,151 @@
+{
+  "sections": {
+    "home_hero": {
+      "type": "home-hero",
+      "settings": {}
+    },
+    "home_trusted_brands": {
+      "type": "home-trusted-brands",
+      "blocks": {
+        "brand_1": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "GreenNest Nurseries"
+          }
+        },
+        "brand_2": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "UrbanLeaf Collective"
+          }
+        },
+        "brand_3": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "TerraBalcony India"
+          }
+        },
+        "brand_4": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "Botanica Home"
+          }
+        },
+        "brand_5": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "BloomCraft Studio"
+          }
+        },
+        "brand_6": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "Verdant Living"
+          }
+        }
+      },
+      "block_order": [
+        "brand_1",
+        "brand_2",
+        "brand_3",
+        "brand_4",
+        "brand_5",
+        "brand_6"
+      ],
+      "settings": {}
+    },
+    "home_product_highlight": {
+      "type": "home-product-highlight",
+      "settings": {}
+    },
+    "home_reels": {
+      "type": "home-reels",
+      "blocks": {
+        "reel_1": {
+          "type": "reel",
+          "settings": {
+            "video_url": "https://drive.google.com/file/d/1X5HPn2YsEYSa5TPCUyO4OPHU78SKH-lL/view?usp=sharing",
+            "title": "PlantBoost Complete Growth Combo",
+            "views": "42.8K views",
+            "caption": "Watch the dual-bottle Micronutrients & Liquid Seaweed system in action for greener leaves and faster recovery."
+          }
+        },
+        "reel_2": {
+          "type": "reel",
+          "settings": {
+            "video_url": "https://drive.google.com/file/d/1qkihkcC_BBK6EmLap5D2BdgA0dMstlc1/view?usp=sharing",
+            "title": "7-Day Syngonium Comeback",
+            "views": "31.4K views",
+            "caption": "See how dull, drooping Syngonium leaves bounced back with weekly seaweed + micronutrient feeding."
+          }
+        },
+        "reel_3": {
+          "type": "reel",
+          "settings": {
+            "video_url": "https://drive.google.com/file/d/1MNFEnZjQY95Qt_oLTC1j0iO0HCDImDtP/view?usp=sharing",
+            "title": "Bare Stem to Lush Balcony",
+            "views": "28.9K views",
+            "caption": "Real balcony transformation showing dense new shoots emerging from bare winter stems."
+          }
+        },
+        "reel_4": {
+          "type": "reel",
+          "settings": {
+            "video_url": "https://drive.google.com/file/d/13X2iZ03SJak2-fnA_OjwmMD40BqfZeIf/view?usp=sharing",
+            "title": "Fixing Yellow Leaves & Weak Blooms",
+            "views": "19.2K views",
+            "caption": "How Iron, Boron, Zinc, and Alginic Acid target yellowing leaves and sparse blooms fast."
+          }
+        },
+        "reel_5": {
+          "type": "reel",
+          "settings": {
+            "video_url": "",
+            "title": "5 ml Mixing Routine",
+            "views": "24.6K views",
+            "caption": "Shake, dilute 5 ml of each bottle in 1 L of water, and water soil every 7–10 days."
+          }
+        },
+        "reel_6": {
+          "type": "reel",
+          "settings": {
+            "video_url": "",
+            "title": "Why 5,000+ Swear By It",
+            "views": "56.1K views",
+            "caption": "Meet home gardeners across India thriving with PlantBoost."
+          }
+        }
+      },
+      "block_order": [
+        "reel_1",
+        "reel_2",
+        "reel_3",
+        "reel_4",
+        "reel_5",
+        "reel_6"
+      ],
+      "settings": {}
+    },
+    "home_why_buy": {
+      "type": "home-why-buy",
+      "settings": {}
+    },
+    "faq_accordion": {
+      "type": "faq-accordion",
+      "settings": {}
+    },
+    "newsletter_retention": {
+      "type": "newsletter-retention",
+      "settings": {}
+    }
+  },
+  "order": [
+    "home_hero",
+    "home_trusted_brands",
+    "home_product_highlight",
+    "home_reels",
+    "home_why_buy",
+    "faq_accordion",
+    "newsletter_retention"
+  ]
+}

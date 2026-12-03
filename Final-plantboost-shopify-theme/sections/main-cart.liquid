@@ -1,0 +1,46 @@
+<section class="pb-section">
+  <div class="pb-container pb-policy-doc">
+    <p class="pb-eyebrow">Your Bag</p>
+    <h1 class="pb-h2">Plant Care Cart</h1>
+
+    {% if cart.item_count > 0 %}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <div class="pb-cart-page-list">
+          {% for item in cart.items %}
+            <div class="pb-cart-item">
+              {% if item.image %}
+                <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}">
+              {% else %}
+                <img src="{{ 'plantboost-combo-hero.jpg' | asset_url }}" alt="{{ item.title | escape }}">
+              {% endif %}
+              <div>
+                <div class="pb-cart-item__title">{{ item.product.title }}</div>
+                <div class="pb-cart-item__variant">{{ item.variant.title }} · Qty {{ item.quantity }}</div>
+              </div>
+              <strong>{{ item.final_line_price | money }}</strong>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="pb-cart-subtotal" style="margin-top: 1.5rem;">
+          <span>Subtotal</span>
+          <strong>{{ cart.total_price | money }}</strong>
+        </div>
+        <button type="submit" name="checkout" class="pb-btn pb-btn--primary pb-btn--full" style="margin-top: 1rem;">
+          Proceed to Secure Checkout
+        </button>
+      </form>
+    {% else %}
+      <p class="pb-lead" style="margin-bottom: 1.5rem;">Your cart is currently empty.</p>
+      {%- capture pb_product_url -%}{% render 'primary-product-url' %}{%- endcapture -%}
+      <a href="{{ pb_product_url }}" class="pb-btn pb-btn--primary">Shop Complete Growth Combo</a>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Cart",
+  "settings": []
+}
+{% endschema %}

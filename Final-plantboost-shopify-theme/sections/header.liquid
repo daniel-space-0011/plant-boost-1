@@ -1,0 +1,40 @@
+{%- capture pb_product_url -%}{% render 'primary-product-url' %}{%- endcapture -%}
+<header class="pb-header" data-pb-header>
+  <div class="pb-container pb-header__inner">
+    <a href="{{ routes.root_url }}" class="pb-logo" aria-label="{{ shop.name | default: 'PlantBoost' }}">
+      <span class="pb-logo__mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 21V11M12 11C12 6.5 16 4 20 4C20 8.5 17 12 12 11ZM12 14C12 9.5 8 7 4 7C4 11.5 7 15 12 14Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="pb-logo__text">PlantBoost</span>
+    </a>
+
+    <nav class="pb-nav" aria-label="Primary navigation">
+      <a href="{{ routes.root_url }}" class="pb-nav__link">Home</a>
+      <a href="{{ pb_product_url }}" class="pb-nav__link" data-pb-product-link>Product</a>
+      <a href="{{ routes.root_url }}#reels" class="pb-nav__link">Reels</a>
+      <a href="/pages/about" class="pb-nav__link" data-pb-about-link>About</a>
+      <a href="{{ routes.root_url }}#faq" class="pb-nav__link">FAQ</a>
+      <a href="#newsletter" class="pb-nav__link">PlantCare Club</a>
+    </nav>
+
+    <div class="pb-header__actions">
+      <a href="{{ pb_product_url }}" class="pb-btn pb-btn--sm pb-btn--ghost pb-hide-mobile" data-pb-product-link>Shop Combo</a>
+      <button type="button" class="pb-cart-trigger" data-pb-open-cart aria-label="Open shopping bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 7H18L19 20H5L6 7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M9 7V6C9 4.34315 10.3431 3 12 3C13.6569 3 15 4.34315 15 6V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="pb-cart-trigger__count" data-pb-cart-count>{{ cart.item_count | default: 0 }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": []
+}
+{% endschema %}

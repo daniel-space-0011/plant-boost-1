@@ -1,0 +1,161 @@
+<section id="ingredients" class="pb-section">
+  <div class="pb-container">
+    <div class="pb-section-head">
+      <p class="pb-eyebrow">Nourish · Strengthen · Grow</p>
+      <h2 class="pb-h2">{{ section.settings.heading }}</h2>
+      <p class="pb-lead">{{ section.settings.subheading }}</p>
+    </div>
+
+    <div class="pb-formula-grid">
+      <!-- Bottle 1: Micronutrients Booster -->
+      <article class="pb-formula-card pb-formula-card--plum">
+        <div class="pb-formula-card__head">
+          <span class="pb-formula-badge pb-formula-badge--plum">Bottle 01</span>
+          <h3>Micronutrients Booster</h3>
+          <p>Essential bio-available elements for chlorophyll, flowering &amp; vigorous leaf growth.</p>
+        </div>
+
+        <ul class="pb-ing-list">
+          <li>
+            <span class="pb-ing-chip">Fe</span>
+            <div>
+              <strong>Iron (Fe)</strong>
+              <span>Supports chlorophyll production and deep green leaf color.</span>
+            </div>
+          </li>
+          <li>
+            <span class="pb-ing-chip">HA</span>
+            <div>
+              <strong>Humic Acid</strong>
+              <span>Improves nutrient absorption and enriches potting soil structure.</span>
+            </div>
+          </li>
+          <li>
+            <span class="pb-ing-chip">B</span>
+            <div>
+              <strong>Boron (B)</strong>
+              <span>Aids in cell wall formation, flowering, and fruit development.</span>
+            </div>
+          </li>
+          <li>
+            <span class="pb-ing-chip">Zn</span>
+            <div>
+              <strong>Zinc (Zn)</strong>
+              <span>Drives enzyme activation and steady new shoot growth.</span>
+            </div>
+          </li>
+          <li>
+            <span class="pb-ing-chip">FA</span>
+            <div>
+              <strong>Fulvic Acid</strong>
+              <span>Accelerates cellular nutrient uptake and overall plant vitality.</span>
+            </div>
+          </li>
+          <li>
+            <span class="pb-ing-chip">AA</span>
+            <div>
+              <strong>Atonic Acid</strong>
+              <span>Boosts natural plant metabolism and environmental stress tolerance.</span>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Center Visual Showcase -->
+      <div class="pb-formula-visual">
+        <img
+          src="{{ 'plantboost-ingredients.jpg' | asset_url }}"
+          alt="Powered by essential ingredients: Micronutrients Booster and Liquid Seaweed Extract"
+          loading="lazy"
+        >
+        <div class="pb-routine-box">
+          <h4>3-Step Weekly Routine</h4>
+          <ol>
+            <li><strong>Shake well</strong> before measuring.</li>
+            <li><strong>Dilute 5 ml</strong> of each bottle in 1 L of water.</li>
+            <li><strong>Water soil or mist</strong> every 7–10 days.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Bottle 2: Liquid Seaweed Extract -->
+      <article class="pb-formula-card pb-formula-card--green">
+        <div class="pb-formula-card__head">
+          <span class="pb-formula-badge pb-formula-badge--green">Bottle 02</span>
+          <h3>Liquid Seaweed Extract</h3>
+          <p>Natural marine biostimulant nourishment for deeper roots and resilient stems.</p>
+        </div>
+
+        <ul class="pb-ing-list">
+          <li>
+            <span class="pb-ing-chip pb-ing-chip--green">OM</span>
+            <div>
+              <strong>Organic Matter</strong>
+              <span>Feeds beneficial soil microbes around the root zone naturally.</span>
+            </div>
+          </li>
+          <li>
+            <span class="pb-ing-chip pb-ing-chip--green">ALG</span>
+            <div>
+              <strong>Alginic Acid</strong>
+              <span>Improves soil moisture retention and stimulates root branching.</span>
+            </div>
+          </li>
+          <li>
+            <span class="pb-ing-chip pb-ing-chip--green">Zn</span>
+            <div>
+              <strong>Zinc (Zn)</strong>
+              <span>Supports hormone balance for stronger root tips and foliage.</span>
+            </div>
+          </li>
+          <li>
+            <span class="pb-ing-chip pb-ing-chip--green">Fe</span>
+            <div>
+              <strong>Iron (Fe)</strong>
+              <span>Prevents pale, washed-out leaves on indoor &amp; balcony plants.</span>
+            </div>
+          </li>
+          <li>
+            <span class="pb-ing-chip pb-ing-chip--green">Mn</span>
+            <div>
+              <strong>Manganese (Mn)</strong>
+              <span>Essential catalyst for photosynthesis and nitrogen metabolism.</span>
+            </div>
+          </li>
+          <li>
+            <span class="pb-ing-chip pb-ing-chip--green">Cu</span>
+            <div>
+              <strong>Copper (Cu)</strong>
+              <span>Strengthens plant stems and natural defense against wilting.</span>
+            </div>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ingredients Breakdown",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Powered by essential ingredients."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "No harsh synthetic salts that burn delicate roots. Just two clean, balanced formulas working in harmony."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ingredients Breakdown"
+    }
+  ]
+}
+{% endschema %}

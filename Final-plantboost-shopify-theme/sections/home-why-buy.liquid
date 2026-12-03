@@ -1,0 +1,77 @@
+{%- capture pb_product_url -%}{% render 'primary-product-url' %}{%- endcapture -%}
+<section id="why-buy" class="pb-section">
+  <div class="pb-container">
+    <div class="pb-why-layout">
+      <div class="pb-why-copy">
+        <p class="pb-eyebrow">Why Customers Choose PlantBoost</p>
+        <h2 class="pb-h2">{{ section.settings.heading | default: 'Why buy the Complete Growth Combo?' }}</h2>
+        <p class="pb-lead">{{ section.settings.subheading | default: 'Most fertilizers force fast, brittle growth with harsh salts. PlantBoost heals soil biology and leaf nutrition together.' }}</p>
+
+        <div class="pb-why-grid">
+          <article class="pb-why-card">
+            <span class="pb-why-card__num">01</span>
+            <h3>Dual-Bottle Synergy</h3>
+            <p>Micronutrients feed chlorophyll and blooms while Liquid Seaweed expands root absorption so nothing goes to waste.</p>
+          </article>
+
+          <article class="pb-why-card">
+            <span class="pb-why-card__num">02</span>
+            <h3>Visible Results in 7–10 Days*</h3>
+            <p>Liquid chelated format enters the root zone immediately — faster uptake than slow-dissolving granules.</p>
+          </article>
+
+          <article class="pb-why-card">
+            <span class="pb-why-card__num">03</span>
+            <h3>100% Organic &amp; Odor-Free</h3>
+            <p>Safe for living rooms, kitchen herbs, fruiting veggies, and balcony gardens with zero harsh chemical smell.</p>
+          </article>
+
+          <article class="pb-why-card">
+            <span class="pb-why-card__num">04</span>
+            <h3>Makes Up to 100 Litres</h3>
+            <p>Just 5 ml per litre of water. One 2 × 500 ml combo feeds a 15-pot home garden for 3–5 months.</p>
+          </article>
+        </div>
+
+        <div class="pb-why-actions">
+          <a href="{{ section.settings.product_url | default: pb_product_url }}" class="pb-btn pb-btn--primary" data-pb-product-link>Explore Full Product Details &amp; Buy</a>
+          <span class="pb-why-guarantee">Backed by our 30-day Happy Plant Guarantee</span>
+        </div>
+      </div>
+
+      <div class="pb-why-proof">
+        <img src="{{ 'plantboost-community.jpg' | asset_url }}" alt="5,000+ happy plant lovers trusting PlantBoost" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why Buy Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why buy the Complete Growth Combo?"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Most fertilizers force fast, brittle growth with harsh salts. PlantBoost heals soil biology and leaf nutrition together."
+    },
+    {
+      "type": "url",
+      "id": "product_url",
+      "label": "Product link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why Buy Section"
+    }
+  ]
+}
+{% endschema %}

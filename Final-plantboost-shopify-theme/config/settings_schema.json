@@ -1,0 +1,106 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "PlantBoost Minimal",
+    "theme_version": "1.0.0",
+    "theme_author": "PlantBoost Studio",
+    "theme_documentation_url": "https://help.shopify.com",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Palette & Minimalist Surface",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Page background",
+        "default": "#FAFAF7"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Card surface",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_surface_muted",
+        "label": "Subtle warm surface",
+        "default": "#F2F0E8"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Primary text",
+        "default": "#13241B"
+      },
+      {
+        "type": "color",
+        "id": "color_ink_muted",
+        "label": "Secondary text",
+        "default": "#526158"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Seaweed emerald accent",
+        "default": "#1B5E3A"
+      },
+      {
+        "type": "color",
+        "id": "color_plum",
+        "label": "Micronutrient plum accent",
+        "default": "#4C2A69"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Hairline border",
+        "default": "#E4E2D8"
+      }
+    ]
+  },
+  {
+    "name": "Cart & Conversion",
+    "settings": [
+      {
+        "type": "product",
+        "id": "primary_product",
+        "label": "Primary store product (auto-used for Shop links)"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold (in store currency)",
+        "default": 499
+      },
+      {
+        "type": "text",
+        "id": "currency_symbol",
+        "label": "Fallback display currency symbol",
+        "default": "₹"
+      }
+    ]
+  },
+  {
+    "name": "Social & Support",
+    "settings": [
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Support email",
+        "default": "care@plantboost.store"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube URL"
+      }
+    ]
+  }
+]

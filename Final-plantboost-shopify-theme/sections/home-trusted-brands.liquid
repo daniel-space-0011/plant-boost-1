@@ -1,0 +1,52 @@
+<section class="pb-trusted" aria-label="Trusted brands and communities">
+  <div class="pb-container pb-trusted__inner">
+    <p class="pb-trusted__label">{{ section.settings.label | default: 'Trusted by 5,000+ home gardeners & leading plant communities' }}</p>
+    <div class="pb-trusted__logos">
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          <span class="pb-brand-mark" {{ block.shopify_attributes }}>{{ block.settings.brand_name }}</span>
+        {% endfor %}
+      {% else %}
+        <span class="pb-brand-mark">GreenNest Nurseries</span>
+        <span class="pb-brand-mark">UrbanLeaf Collective</span>
+        <span class="pb-brand-mark">TerraBalcony India</span>
+        <span class="pb-brand-mark">Botanica Home</span>
+        <span class="pb-brand-mark">BloomCraft Studio</span>
+        <span class="pb-brand-mark">Verdant Living</span>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trusted Brands Strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section label",
+      "default": "Trusted by 5,000+ home gardeners & leading plant communities"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand / Partner",
+      "settings": [
+        {
+          "type": "text",
+          "id": "brand_name",
+          "label": "Brand name",
+          "default": "GreenNest Nurseries"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trusted Brands Strip"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,59 @@
+<section class="pb-section">
+  <div class="pb-container">
+    <div class="pb-section-head">
+      <p class="pb-eyebrow">PlantBoost Collection</p>
+      <h1 class="pb-h2">{{ collection.title | default: 'All Plant Nutrition' }}</h1>
+      {% if collection.description != blank %}
+        <p class="pb-lead">{{ collection.description }}</p>
+      {% endif %}
+    </div>
+
+    <div class="pb-product-cards">
+      {% if collection.products.size > 0 %}
+        {% for item in collection.products %}
+          <a href="{{ item.url }}" class="pb-product-card">
+            <div class="pb-product-card__media">
+              {% if item.featured_image != blank %}
+                <img src="{{ item.featured_image | image_url: width: 800 }}" alt="{{ item.title | escape }}" loading="lazy">
+              {% else %}
+                <img src="{{ 'plantboost-combo-hero.jpg' | asset_url }}" alt="{{ item.title | escape }}" loading="lazy">
+              {% endif %}
+            </div>
+            <div class="pb-product-card__body">
+              <div class="pb-product-card__meta">PlantBoost Organic Care</div>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.description | strip_html | truncate: 110 }}</p>
+              <div class="pb-product-card__footer">
+                <span class="pb-price-current">{{ item.price | money }}</span>
+                <span class="pb-product-card__cta">View Product &rarr;</span>
+              </div>
+            </div>
+          </a>
+        {% endfor %}
+      {% else %}
+        <div class="pb-product-card pb-product-card--featured">
+          <div class="pb-product-card__media">
+            <span class="pb-tag pb-tag--popular">Store Catalog Empty</span>
+            <img src="{{ 'plantboost-combo-hero.jpg' | asset_url }}" alt="PlantBoost Complete Growth Combo" loading="lazy">
+          </div>
+          <div class="pb-product-card__body">
+            <div class="pb-product-card__meta">Action Needed in Shopify Admin</div>
+            <h3>Publish PlantBoost Complete Growth Combo</h3>
+            <p>Import <code>plantboost-products.csv</code> (or add your product in Shopify Admin → Products) and set its status to <strong>Active</strong> on the <strong>Online Store</strong> channel so this catalog links straight to your live product page.</p>
+            <div class="pb-product-card__footer">
+              <span class="pb-price-current">₹699 <del class="pb-price-compare">₹899</del></span>
+              <a href="{{ routes.root_url }}" class="pb-product-card__cta">Back to Home &rarr;</a>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Collection",
+  "settings": []
+}
+{% endschema %}

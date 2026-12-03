@@ -1,0 +1,22 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close"
+    }
+  },
+  "sections": {
+    "header": {
+      "cart": "Cart"
+    },
+    "cart": {
+      "title": "Your Plant Care Bag",
+      "empty": "Your bag is currently empty.",
+      "checkout": "Proceed to Checkout",
+      "subtotal": "Subtotal"
+    },
+    "newsletter": {
+      "success": "Welcome to the PlantCare Club! Check your inbox for your 15% off code: GROW15."
+    }
+  }
+}

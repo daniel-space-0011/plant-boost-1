@@ -1,0 +1,55 @@
+{%- capture pb_product_url -%}{% render 'primary-product-url' %}{%- endcapture -%}
+<section class="pb-page-hero">
+  <div class="pb-container pb-page-hero__inner">
+    <p class="pb-eyebrow">Our Story &amp; Botanical Philosophy</p>
+    <h1 class="pb-home-hero__title">Making healthy, thriving home gardens effortless.</h1>
+    <p class="pb-lead">
+      PlantBoost started with a simple frustration: indoor and balcony plants slowly yellowing or dropping buds despite regular watering. We formulated a clean, odor-free liquid system anyone can mix in seconds.
+    </p>
+  </div>
+</section>
+
+<section class="pb-section">
+  <div class="pb-container pb-about-grid">
+    <div class="pb-about-media">
+      <img src="{{ 'plantboost-community.jpg' | asset_url }}" alt="5,000+ Happy Plant Lovers trusting PlantBoost" loading="lazy">
+    </div>
+
+    <div class="pb-about-copy">
+      <p class="pb-eyebrow">Why Dual-Action Nutrition</p>
+      <h2 class="pb-h2">Roots and leaves need different support.</h2>
+      <p>
+        Standard chemical granules burn delicate container roots and leave crust on potting soil. By pairing <strong>Micronutrients Booster</strong> (Iron, Boron, Zinc, Humic, Fulvic &amp; Atonic Acids) with <strong>Liquid Seaweed Extract</strong> (Alginic Acid, Organic Matter &amp; marine trace minerals), PlantBoost feeds both the soil microbiome and leaf chlorophyll at the same time.
+      </p>
+
+      <div class="pb-about-pillars">
+        <div class="pb-about-pillar">
+          <strong>100% Organic &amp; Home-Safe</strong>
+          <span>Zero foul odor — gentle enough for living room Pothos, balcony Hibiscus, and kitchen herbs.</span>
+        </div>
+        <div class="pb-about-pillar">
+          <strong>Trusted by 5,000+ Gardeners</strong>
+          <span>Proven across thousands of Indian balconies, terraces, and indoor corners.</span>
+        </div>
+        <div class="pb-about-pillar">
+          <strong>30-Day Happy Plant Guarantee</strong>
+          <span>Consistent 5 ml/L care backed by responsive plant-care support.</span>
+        </div>
+      </div>
+
+      <a href="{{ pb_product_url }}" class="pb-btn pb-btn--primary" data-pb-product-link>Shop Complete Growth Combo</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "About Page"
+    }
+  ]
+}
+{% endschema %}

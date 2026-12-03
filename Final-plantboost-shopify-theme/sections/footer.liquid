@@ -1,0 +1,70 @@
+{%- capture pb_product_url -%}{% render 'primary-product-url' %}{%- endcapture -%}
+<footer class="pb-footer">
+  <div class="pb-container">
+    <div class="pb-footer__grid">
+      <div class="pb-footer__brand">
+        <a href="{{ routes.root_url }}" class="pb-logo pb-logo--footer">
+          <span class="pb-logo__mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 21V11M12 11C12 6.5 16 4 20 4C20 8.5 17 12 12 11ZM12 14C12 9.5 8 7 4 7C4 11.5 7 15 12 14Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="pb-logo__text">PlantBoost</span>
+        </a>
+        <p class="pb-footer__tagline">
+          Clean, organic liquid plant nutrition crafted for thriving indoor foliage, balcony pots, and flowering home gardens.
+        </p>
+        <p class="pb-footer__contact">
+          Questions? <a href="mailto:{{ settings.support_email | default: 'care@plantboost.store' }}">{{ settings.support_email | default: 'care@plantboost.store' }}</a>
+        </p>
+      </div>
+
+      <div class="pb-footer__col">
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="{{ pb_product_url }}" data-pb-product-link>Complete Growth Combo</a></li>
+          <li><a href="{{ pb_product_url }}?pack=micro" data-pb-product-link>Micronutrients Booster</a></li>
+          <li><a href="{{ pb_product_url }}?pack=seaweed" data-pb-product-link>Liquid Seaweed Extract</a></li>
+          <li><a href="{{ pb_product_url }}?pack=garden" data-pb-product-link>Home Garden Revival Pack</a></li>
+        </ul>
+      </div>
+
+      <div class="pb-footer__col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="{{ routes.root_url }}">Home</a></li>
+          <li><a href="/pages/about" data-pb-about-link>About PlantBoost</a></li>
+          <li><a href="{{ routes.root_url }}#reels">Customer Reels</a></li>
+          <li><a href="{{ routes.root_url }}#faq">Dosage &amp; Safety FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="pb-footer__col">
+        <h3>Policies</h3>
+        <ul>
+          <li><a href="/pages/privacy-policy" data-pb-privacy-link>Privacy Policy</a></li>
+          <li><a href="/pages/refund-policy" data-pb-refund-link>Return &amp; Refund Policy</a></li>
+          <li><a href="{{ pb_product_url }}#ingredients" data-pb-product-link>Ingredient Science</a></li>
+          <li><a href="#newsletter">PlantCare Club (15% Off)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pb-footer__bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: 'PlantBoost' }}. All rights reserved. *Results may vary based on plant condition and care.</p>
+      <div class="pb-payment-pills" aria-label="Accepted payment methods">
+        <span>UPI</span>
+        <span>Visa</span>
+        <span>Mastercard</span>
+        <span>COD Available</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": []
+}
+{% endschema %}

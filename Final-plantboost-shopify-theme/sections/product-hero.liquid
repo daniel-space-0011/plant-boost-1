@@ -1,0 +1,295 @@
+{% assign featured_product = section.settings.product | default: product | default: settings.primary_product | default: collections.all.products.first %}
+
+<section id="buy-box" class="pb-hero" data-pb-product-section>
+  <div class="pb-container pb-hero__grid">
+    <!-- Left: Minimalist Product Gallery -->
+    <div class="pb-gallery">
+      <div class="pb-gallery__badge-row">
+        <span class="pb-pill pb-pill--organic">100% Organic &amp; Natural</span>
+        <span class="pb-pill pb-pill--speed">Visible Results in 7–10 Days*</span>
+      </div>
+
+      <div class="pb-gallery__main">
+        {% if featured_product != blank and featured_product.featured_image != blank %}
+          <img
+            id="pb-main-image"
+            class="pb-gallery__img"
+            src="{{ featured_product.featured_image | image_url: width: 1200 }}"
+            alt="{{ featured_product.title | escape }}"
+            loading="eager"
+          >
+        {% else %}
+          <img
+            id="pb-main-image"
+            class="pb-gallery__img"
+            src="{{ 'plantboost-combo-hero.jpg' | asset_url }}"
+            alt="PlantBoost Complete Growth Combo — Micronutrients Booster and Liquid Seaweed Extract"
+            loading="eager"
+          >
+        {% endif %}
+      </div>
+
+      <div class="pb-gallery__thumbs" role="tablist" aria-label="Product images">
+        {% if featured_product != blank and featured_product.images.size > 0 %}
+          {% for image in featured_product.images limit: 6 %}
+            <button
+              type="button"
+              class="pb-thumb {% if forloop.first %}is-active{% endif %}"
+              data-pb-thumb="{{ image | image_url: width: 1200 }}"
+              aria-label="View image {{ forloop.index }}"
+            >
+              <img src="{{ image | image_url: width: 240 }}" alt="{{ featured_product.title | escape }} thumbnail {{ forloop.index }}" loading="lazy">
+            </button>
+          {% endfor %}
+        {% else %}
+          {% assign gallery_files = 'plantboost-combo-hero.jpg,plantboost-ingredients.jpg,plantboost-recovery-syngonium.jpg,plantboost-balcony-diff.jpg,plantboost-symptoms.jpg,plantboost-community.jpg' | split: ',' %}
+          {% assign gallery_labels = 'Complete Growth Combo,Essential Ingredients,Customer Plant Recovery,Balcony Transformation,Nutrient Deficiency Guide,5000+ Happy Plant Lovers' | split: ',' %}
+          {% for file in gallery_files %}
+            <button
+              type="button"
+              class="pb-thumb {% if forloop.first %}is-active{% endif %}"
+              data-pb-thumb="{{ file | asset_url }}"
+              aria-label="{{ gallery_labels[forloop.index0] }}"
+            >
+              <img src="{{ file | asset_url }}" alt="{{ gallery_labels[forloop.index0] }}" loading="lazy">
+            </button>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Right: High-Conversion Minimalist Buy Box -->
+    <div class="pb-buybox">
+      <div class="pb-rating-row">
+        <span class="pb-stars" aria-label="Rated 4.9 out of 5 stars">★★★★★</span>
+        <span class="pb-rating-text">4.9/5 · Trusted by <strong>5,000+ plant lovers</strong></span>
+      </div>
+
+      <p class="pb-eyebrow">Dual-Action Liquid Plant Nutrition</p>
+      <h1 class="pb-hero__title">
+        {{ featured_product.title | default: section.settings.heading }}
+      </h1>
+      <p class="pb-hero__subtitle">
+        {{ section.settings.subheading }}
+      </p>
+
+      <!-- Core Value Props -->
+      <ul class="pb-benefit-strip" aria-label="Core benefits">
+        <li>
+          <span class="pb-benefit-strip__dot"></span>
+          Greener Leaves
+        </li>
+        <li>
+          <span class="pb-benefit-strip__dot"></span>
+          Stronger Roots
+        </li>
+        <li>
+          <span class="pb-benefit-strip__dot"></span>
+          Healthier Growth
+        </li>
+      </ul>
+
+      <!-- Variant / Bundle Selector -->
+      <div class="pb-variants" role="radiogroup" aria-label="Select pack option">
+        <div class="pb-variants__header">
+          <span class="pb-label">Choose Your Pack</span>
+          <span class="pb-label-note">Suitable for all indoor, balcony &amp; flowering plants</span>
+        </div>
+
+        {% if featured_product != blank and featured_product.variants.size > 0 %}
+          {% for variant in featured_product.variants %}
+            <label class="pb-variant-card {% if forloop.first %}is-selected{% endif %}">
+              <input
+                type="radio"
+                name="pb_variant"
+                value="{{ variant.id }}"
+                data-price="{{ variant.price }}"
+                data-compare-price="{{ variant.compare_at_price | default: variant.price }}"
+                data-title="{{ variant.title | escape }}"
+                {% if forloop.first %}checked{% endif %}
+              >
+              <div class="pb-variant-card__content">
+                <div class="pb-variant-card__top">
+                  <span class="pb-variant-card__name">{{ variant.title }}</span>
+                  {% if forloop.first %}
+                    <span class="pb-tag pb-tag--popular">Most Popular</span>
+                  {% endif %}
+                </div>
+                <div class="pb-variant-card__prices">
+                  <span class="pb-price-current">{{ variant.price | money }}</span>
+                  {% if variant.compare_at_price > variant.price %}
+                    <span class="pb-price-compare">{{ variant.compare_at_price | money }}</span>
+                  {% endif %}
+                </div>
+              </div>
+            </label>
+          {% endfor %}
+        {% else %}
+          <label class="pb-variant-card is-selected">
+            <input type="radio" name="pb_variant" value="combo-2" data-price="69900" data-compare-price="89900" data-title="Complete Growth Combo (2 × 500 ml)" checked>
+            <div class="pb-variant-card__content">
+              <div class="pb-variant-card__top">
+                <span class="pb-variant-card__name">Complete Growth Combo (2 × 500 ml)</span>
+                <span class="pb-tag pb-tag--popular">Save 22% · Most Popular</span>
+              </div>
+              <p class="pb-variant-card__desc">1× Micronutrients Booster + 1× Liquid Seaweed Extract</p>
+              <div class="pb-variant-card__prices">
+                <span class="pb-price-current">₹699</span>
+                <span class="pb-price-compare">₹899</span>
+              </div>
+            </div>
+          </label>
+
+          <label class="pb-variant-card">
+            <input type="radio" name="pb_variant" value="garden-4" data-price="119900" data-compare-price="179800" data-title="Home Garden Revival Pack (4 × 500 ml)">
+            <div class="pb-variant-card__content">
+              <div class="pb-variant-card__top">
+                <span class="pb-variant-card__name">Home Garden Revival Pack (4 × 500 ml)</span>
+                <span class="pb-tag pb-tag--value">Save 33% · Best Value</span>
+              </div>
+              <p class="pb-variant-card__desc">2× Micronutrients Booster + 2× Liquid Seaweed Extract</p>
+              <div class="pb-variant-card__prices">
+                <span class="pb-price-current">₹1,199</span>
+                <span class="pb-price-compare">₹1,798</span>
+              </div>
+            </div>
+          </label>
+
+          <label class="pb-variant-card">
+            <input type="radio" name="pb_variant" value="micro-1" data-price="39900" data-compare-price="49900" data-title="Micronutrients Booster Only (500 ml)">
+            <div class="pb-variant-card__content">
+              <div class="pb-variant-card__top">
+                <span class="pb-variant-card__name">Micronutrients Booster Only (500 ml)</span>
+              </div>
+              <p class="pb-variant-card__desc">Targets yellow leaves, chlorophyll &amp; weak blooms</p>
+              <div class="pb-variant-card__prices">
+                <span class="pb-price-current">₹399</span>
+                <span class="pb-price-compare">₹499</span>
+              </div>
+            </div>
+          </label>
+
+          <label class="pb-variant-card">
+            <input type="radio" name="pb_variant" value="seaweed-1" data-price="39900" data-compare-price="49900" data-title="Liquid Seaweed Extract Only (500 ml)">
+            <div class="pb-variant-card__content">
+              <div class="pb-variant-card__top">
+                <span class="pb-variant-card__name">Liquid Seaweed Extract Only (500 ml)</span>
+              </div>
+              <p class="pb-variant-card__desc">Targets root strength, stress tolerance &amp; recovery</p>
+              <div class="pb-variant-card__prices">
+                <span class="pb-price-current">₹399</span>
+                <span class="pb-price-compare">₹499</span>
+              </div>
+            </div>
+          </label>
+        {% endif %}
+      </div>
+
+      <!-- Purchase Cadence Toggle (Conversion + Retention) -->
+      <div class="pb-cadence">
+        <label class="pb-cadence__option is-selected">
+          <input type="radio" name="pb_cadence" value="onetime" checked>
+          <span>One-time purchase</span>
+        </label>
+        <label class="pb-cadence__option">
+          <input type="radio" name="pb_cadence" value="subscribe">
+          <span>Auto-refill every 60 days <strong>(Extra 15% off)</strong></span>
+        </label>
+      </div>
+
+      <!-- Quantity & Primary Add to Cart -->
+      <div class="pb-atc-row">
+        <div class="pb-qty" aria-label="Quantity selector">
+          <button type="button" class="pb-qty__btn" data-pb-qty-minus aria-label="Decrease quantity">−</button>
+          <input type="number" class="pb-qty__input" value="1" min="1" max="20" data-pb-qty-input aria-label="Quantity">
+          <button type="button" class="pb-qty__btn" data-pb-qty-plus aria-label="Increase quantity">+</button>
+        </div>
+
+        <button type="button" class="pb-btn pb-btn--primary pb-atc-btn" data-pb-add-to-cart>
+          <span>Add to Cart</span>
+          <span class="pb-atc-btn__sep">·</span>
+          <span data-pb-selected-price>₹699</span>
+        </button>
+      </div>
+
+      <!-- Micro-Trust Grid -->
+      <div class="pb-trust-grid">
+        <div class="pb-trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7L9 18L4 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Safe for indoor, outdoor &amp; edible plants</span>
+        </div>
+        <div class="pb-trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.6"/><path d="M12 6V12L16 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Simple 5 ml per 1 L watering routine</span>
+        </div>
+        <div class="pb-trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7H16V17H3V7Z" stroke="currentColor" stroke-width="1.6"/><path d="M16 10H19.5L22 12.5V17H16V10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>Fast dispatch &amp; free shipping over ₹499</span>
+        </div>
+        <div class="pb-trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L19 6V12C19 16.5 16 20 12 21C8 20 5 16.5 5 12V6L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>30-day happy plant guarantee</span>
+        </div>
+      </div>
+
+      <!-- Concise Product Details Accordion -->
+      <div class="pb-mini-details">
+        <details open>
+          <summary>What’s inside the Complete Growth Combo?</summary>
+          <p>
+            Two concentrated 500 ml liquid formulas designed to work together: <strong>Micronutrients Booster</strong> (Iron, Boron, Zinc, Humic, Fulvic &amp; Atonic Acids) to fix nutrient deficiencies and boost chlorophyll, paired with <strong>Liquid Seaweed Extract</strong> (Alginic Acid, Organic Matter &amp; trace minerals) to strengthen roots and help plants bounce back from heat or transplant shock.
+          </p>
+        </details>
+        <details>
+          <summary>How to use for visible results in 7–10 days</summary>
+          <p>
+            Shake well before use. Mix <strong>5 ml of Micronutrients Booster</strong> and <strong>5 ml of Liquid Seaweed Extract</strong> into 1 litre of clean water. Water directly into the soil or mist onto leaves once every 7–10 days in the morning or evening.
+          </p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky Conversion Bar (Appears on scroll) -->
+<div class="pb-sticky-atc" data-pb-sticky-atc hidden>
+  <div class="pb-container pb-sticky-atc__inner">
+    <div class="pb-sticky-atc__info">
+      <strong>PlantBoost Complete Growth Combo</strong>
+      <span data-pb-sticky-variant>Complete Growth Combo (2 × 500 ml)</span>
+    </div>
+    <button type="button" class="pb-btn pb-btn--primary" data-pb-sticky-trigger>
+      Add to Cart · <span data-pb-sticky-price>₹699</span>
+    </button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Showcase & Buy Box",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Featured Shopify Product"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Fallback heading",
+      "default": "PlantBoost Complete Growth Combo"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Stronger plants, visible results. A clean dual-bottle system combining Chelated Micronutrients & Organic Seaweed Extract to revive dull foliage, build deeper roots, and support vibrant blooms."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Showcase & Buy Box"
+    }
+  ]
+}
+{% endschema %}

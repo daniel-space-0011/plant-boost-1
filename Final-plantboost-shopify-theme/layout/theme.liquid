@@ -1,0 +1,74 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_primary }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% else %}
+    <meta name="description" content="PlantBoost Complete Growth Combo — Micronutrients Booster & Liquid Seaweed Extract for greener leaves, stronger roots, and visible plant recovery in 7-10 days.">
+  {% endif %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  {{ content_for_header }}
+
+  <style>
+    :root {
+      --pb-bg: {{ settings.color_bg | default: '#FAFAF7' }};
+      --pb-surface: {{ settings.color_surface | default: '#FFFFFF' }};
+      --pb-surface-muted: {{ settings.color_surface_muted | default: '#F2F0E8' }};
+      --pb-ink: {{ settings.color_ink | default: '#13241B' }};
+      --pb-ink-muted: {{ settings.color_ink_muted | default: '#526158' }};
+      --pb-primary: {{ settings.color_primary | default: '#1B5E3A' }};
+      --pb-primary-hover: #14492C;
+      --pb-plum: {{ settings.color_plum | default: '#4C2A69' }};
+      --pb-border: {{ settings.color_border | default: '#E4E2D8' }};
+      --pb-font-heading: 'Fraunces', Georgia, serif;
+      --pb-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+  </style>
+
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+</head>
+<body class="pb-body">
+  <a class="pb-skip-link" href="#MainContent">Skip to content</a>
+
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+
+  <main id="MainContent" class="pb-main" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+  {% render 'cart-drawer' %}
+
+  <script>
+    window.PlantBoostConfig = {
+      isShopifyLive: true,
+      moneyFormat: {{ shop.money_format | json }},
+      currencySymbol: {{ settings.currency_symbol | default: '₹' | json }},
+      freeShippingThreshold: {{ settings.free_shipping_threshold | default: 499 | times: 100 }},
+      cartAddUrl: '{{ routes.cart_add_url }}.js',
+      cartChangeUrl: '{{ routes.cart_change_url }}.js',
+      cartUrl: '{{ routes.cart_url }}.js'
+    };
+  </script>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>

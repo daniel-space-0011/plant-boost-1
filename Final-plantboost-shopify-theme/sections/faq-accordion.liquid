@@ -1,0 +1,134 @@
+<section id="faq" class="pb-section">
+  <div class="pb-container pb-faq-layout">
+    <div class="pb-faq-intro">
+      <p class="pb-eyebrow">Questions &amp; Care Guide</p>
+      <h2 class="pb-h2">{{ section.settings.heading }}</h2>
+      <p class="pb-lead">{{ section.settings.subheading }}</p>
+      <div class="pb-faq-contact">
+        <span>Still unsure about dosage for your plant?</span>
+        <a href="#newsletter" class="pb-link-arrow">Get our free dosing guide &rarr;</a>
+      </div>
+    </div>
+
+    <div class="pb-faq-list" data-pb-faq>
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          <details class="pb-faq-item" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+            <summary class="pb-faq-item__q">
+              <span>{{ block.settings.question }}</span>
+              <span class="pb-faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="pb-faq-item__a">
+              {{ block.settings.answer }}
+            </div>
+          </details>
+        {% endfor %}
+      {% else %}
+        <details class="pb-faq-item" open>
+          <summary class="pb-faq-item__q">
+            <span>How fast will I see visible results on my plants?</span>
+            <span class="pb-faq-item__icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="pb-faq-item__a">
+            <p>Most customers notice firmer leaves, richer green tone, and fresh shoots within <strong>7–10 days*</strong> of their first feeding. Heavily stressed or dormant plants typically show steady recovery over 2–3 weekly applications.</p>
+          </div>
+        </details>
+
+        <details class="pb-faq-item">
+          <summary class="pb-faq-item__q">
+            <span>How do I use Micronutrients Booster and Liquid Seaweed Extract together?</span>
+            <span class="pb-faq-item__icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="pb-faq-item__a">
+            <p>Mix <strong>5 ml of Micronutrients Booster</strong> + <strong>5 ml of Liquid Seaweed Extract</strong> in 1 litre of water. Pour evenly around the root zone or spray lightly onto leaves once every 7–10 days. Best applied early morning or late afternoon.</p>
+          </div>
+        </details>
+
+        <details class="pb-faq-item">
+          <summary class="pb-faq-item__q">
+            <span>Is PlantBoost safe for indoor plants, herbs, vegetables, and homes with pets?</span>
+            <span class="pb-faq-item__icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="pb-faq-item__a">
+            <p>Yes. Both bottles are 100% organic, free from harsh chemical odors, and formulated for safe home use across indoor foliage (Pothos, Syngonium, Fiddle Leaf Fig), flowering plants (Hibiscus, Roses), and kitchen herbs/veggies. As with any garden feed, store bottles out of reach of children and pets.</p>
+          </div>
+        </details>
+
+        <details class="pb-faq-item">
+          <summary class="pb-faq-item__q">
+            <span>Why do I need both bottles instead of just one?</span>
+            <span class="pb-faq-item__icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="pb-faq-item__a">
+            <p><strong>Micronutrients Booster</strong> supplies targeted minerals (Iron, Boron, Zinc) and organic acids to fix yellowing leaves and trigger blooms, while <strong>Liquid Seaweed Extract</strong> provides natural marine biostimulants (Alginic Acid &amp; trace elements) that expand root networks so the plant can actually absorb those nutrients.</p>
+          </div>
+        </details>
+
+        <details class="pb-faq-item">
+          <summary class="pb-faq-item__q">
+            <span>Can PlantBoost revive a dying or shedding plant?</span>
+            <span class="pb-faq-item__icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="pb-faq-item__a">
+            <p>If your plant still has live green stems or healthy roots, PlantBoost helps reduce transplant/heat shock and stimulates new leaf emergence. Ensure your pot has drainage holes and avoid overwatering alongside feeding.</p>
+          </div>
+        </details>
+
+        <details class="pb-faq-item">
+          <summary class="pb-faq-item__q">
+            <span>What is the shelf life and how long does one combo last?</span>
+            <span class="pb-faq-item__icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="pb-faq-item__a">
+            <p>Unopened or tightly capped in a cool, shaded place, PlantBoost stays potent for <strong>24 months</strong>. A 2 × 500 ml Complete Growth Combo makes up to <strong>100 litres</strong> of nutrient solution — enough for 3–5 months in an average 15-pot home garden.</p>
+          </div>
+        </details>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently asked questions."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Everything you need to know about dosage, safety, and reviving your plants."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How fast will I see results?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Most plants show fresher leaves and stronger vigor within 7–10 days of consistent weekly feeding.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion"
+    }
+  ]
+}
+{% endschema %}

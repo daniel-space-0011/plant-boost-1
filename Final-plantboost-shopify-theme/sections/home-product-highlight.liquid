@@ -1,0 +1,94 @@
+{%- capture pb_product_url -%}{% render 'primary-product-url' %}{%- endcapture -%}
+{%- assign pb_target_url = section.settings.main_product_url | default: pb_product_url -%}
+<section id="products" class="pb-section">
+  <div class="pb-container">
+    <div class="pb-section-head pb-section-head--split">
+      <div>
+        <p class="pb-eyebrow">Targeted Botanical Care</p>
+        <h2 class="pb-h2">{{ section.settings.heading | default: 'Highlight collection.' }}</h2>
+        <p class="pb-lead">{{ section.settings.subheading | default: 'Click any formula to explore full ingredients, dosage routines, and pack savings.' }}</p>
+      </div>
+      <a href="{{ pb_target_url }}" class="pb-link-arrow" data-pb-product-link>View full product details &rarr;</a>
+    </div>
+
+    <div class="pb-product-cards">
+      <a href="{{ pb_target_url }}" class="pb-product-card pb-product-card--featured" data-pb-product-link>
+        <div class="pb-product-card__media">
+          <span class="pb-tag pb-tag--popular">Most Popular · Save 22%</span>
+          <img src="{{ 'plantboost-combo-hero.jpg' | asset_url }}" alt="PlantBoost Complete Growth Combo (2 × 500 ml)" loading="lazy">
+        </div>
+        <div class="pb-product-card__body">
+          <div class="pb-product-card__meta">2 × 500 ml Dual System</div>
+          <h3>PlantBoost Complete Growth Combo</h3>
+          <p>Micronutrients Booster + Liquid Seaweed Extract for fuller foliage, stronger roots, and steady blooms.</p>
+          <div class="pb-product-card__footer">
+            <span class="pb-price-current">₹699 <del class="pb-price-compare">₹899</del></span>
+            <span class="pb-product-card__cta">Shop Now &rarr;</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ pb_target_url }}?pack=micro" class="pb-product-card" data-pb-product-link>
+        <div class="pb-product-card__media">
+          <span class="pb-tag pb-tag--plum">Bottle 01 · Chlorophyll &amp; Blooms</span>
+          <img src="{{ 'plantboost-ingredients.jpg' | asset_url }}" alt="Micronutrients Booster 500 ml" loading="lazy">
+        </div>
+        <div class="pb-product-card__body">
+          <div class="pb-product-card__meta">500 ml Liquid Concentrate</div>
+          <h3>Micronutrients Booster</h3>
+          <p>Powered by Iron (Fe), Boron, Zinc, Humic, Fulvic &amp; Atonic Acids to reverse yellow leaves.</p>
+          <div class="pb-product-card__footer">
+            <span class="pb-price-current">₹399 <del class="pb-price-compare">₹499</del></span>
+            <span class="pb-product-card__cta">View Details &rarr;</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ pb_target_url }}?pack=seaweed" class="pb-product-card" data-pb-product-link>
+        <div class="pb-product-card__media">
+          <span class="pb-tag pb-tag--value">Bottle 02 · Roots &amp; Recovery</span>
+          <img src="{{ 'plantboost-recovery-syngonium.jpg' | asset_url }}" alt="Liquid Seaweed Extract 500 ml" loading="lazy">
+        </div>
+        <div class="pb-product-card__body">
+          <div class="pb-product-card__meta">500 ml Organic Biostimulant</div>
+          <h3>Liquid Seaweed Extract</h3>
+          <p>Rich in Alginic Acid, Organic Matter &amp; trace minerals to heal root shock and heat stress.</p>
+          <div class="pb-product-card__footer">
+            <span class="pb-price-current">₹399 <del class="pb-price-compare">₹499</del></span>
+            <span class="pb-product-card__cta">View Details &rarr;</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Product Highlight",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Highlight collection."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Click any formula to explore full ingredients, dosage routines, and bundle savings."
+    },
+    {
+      "type": "url",
+      "id": "main_product_url",
+      "label": "Product page link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Product Highlight"
+    }
+  ]
+}
+{% endschema %}

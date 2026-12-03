@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "product_hero": {
+      "type": "product-hero",
+      "settings": {}
+    },
+    "symptom_checker": {
+      "type": "symptom-checker",
+      "settings": {}
+    },
+    "ingredients_breakdown": {
+      "type": "ingredients-breakdown",
+      "settings": {}
+    },
+    "results_gallery": {
+      "type": "results-gallery",
+      "settings": {}
+    },
+    "faq_accordion": {
+      "type": "faq-accordion",
+      "settings": {}
+    },
+    "newsletter_retention": {
+      "type": "newsletter-retention",
+      "settings": {}
+    }
+  },
+  "order": [
+    "product_hero",
+    "symptom_checker",
+    "ingredients_breakdown",
+    "results_gallery",
+    "faq_accordion",
+    "newsletter_retention"
+  ]
+}

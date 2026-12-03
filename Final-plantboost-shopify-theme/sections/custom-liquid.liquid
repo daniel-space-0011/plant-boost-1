@@ -1,0 +1,22 @@
+<div class="pb-custom-liquid-wrap">
+  {{ section.settings.custom_liquid }}
+</div>
+
+{% schema %}
+{
+  "name": "Custom Liquid / HTML",
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "custom_liquid",
+      "label": "Custom Liquid or HTML",
+      "info": "Paste full HTML, CSS, JS, or Liquid code here."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Liquid / HTML"
+    }
+  ]
+}
+{% endschema %}

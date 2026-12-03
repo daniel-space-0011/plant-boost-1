@@ -1,0 +1,29 @@
+{% if section.settings.enable_bar %}
+<div class="pb-announcement" role="region" aria-label="Store announcement">
+  <div class="pb-container pb-announcement__inner">
+    <p class="pb-announcement__text">
+      {{ section.settings.text | default: 'Visible plant growth in 7–10 days* · Free delivery on Complete Growth Combo · 100% Organic & Home-Safe' }}
+    </p>
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_bar",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement text",
+      "default": "Visible plant growth in 7–10 days* · Free delivery on Complete Growth Combo · 100% Organic & Home-Safe"
+    }
+  ]
+}
+{% endschema %}

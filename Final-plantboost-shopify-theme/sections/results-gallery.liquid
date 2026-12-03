@@ -1,0 +1,95 @@
+<section id="results" class="pb-section pb-section--alt">
+  <div class="pb-container">
+    <div class="pb-section-head">
+      <p class="pb-eyebrow">Verified Home Gardeners</p>
+      <h2 class="pb-h2">{{ section.settings.heading }}</h2>
+      <p class="pb-lead">{{ section.settings.subheading }}</p>
+    </div>
+
+    <!-- Before / After Featured Proof -->
+    <div class="pb-results-grid">
+      <article class="pb-result-card">
+        <div class="pb-result-card__media">
+          <img src="{{ 'plantboost-recovery-syngonium.jpg' | asset_url }}" alt="Real Plant Recovery Before and After Syngonium result" loading="lazy">
+        </div>
+        <div class="pb-result-card__body">
+          <div class="pb-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>
+            “I honestly thought my plant was gone. With consistent care and PlantBoost, fresh leaves started appearing and it looks healthy again.”
+          </blockquote>
+          <p class="pb-result-card__meta">Verified PlantBoost Customer · Indoor Syngonium Recovery</p>
+        </div>
+      </article>
+
+      <article class="pb-result-card">
+        <div class="pb-result-card__media">
+          <img src="{{ 'plantboost-balcony-diff.jpg' | asset_url }}" alt="See the PlantBoost difference before and after balcony potted plant" loading="lazy">
+        </div>
+        <div class="pb-result-card__body">
+          <div class="pb-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>
+            “Even dormant balcony stems bounced back with dense, bright green sprouts after regular weekly feedings.”
+          </blockquote>
+          <p class="pb-result-card__meta">Balcony Garden Transformation · Results may vary based on plant condition &amp; care</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- 5,000+ Community Social Proof Banner -->
+    <div class="pb-community-panel">
+      <div class="pb-community-panel__copy">
+        <span class="pb-pill pb-pill--organic">5,000+ Happy Plant Lovers</span>
+        <h3>Trusted on balconies, terraces &amp; indoor corners across India.</h3>
+        <p>
+          Whether you are nurturing your first money plant or maintaining 40+ terrace rose and hibiscus pots, PlantBoost makes plant feeding effortless, clean, and odor-free.
+        </p>
+
+        <div class="pb-stats-row">
+          <div>
+            <strong>5,000+</strong>
+            <span>Happy Plant Lovers</span>
+          </div>
+          <div>
+            <strong>7–10 Days*</strong>
+            <span>First New Leaf Signs</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Natural &amp; Home-Safe</span>
+          </div>
+        </div>
+
+        <a href="#buy-box" class="pb-btn pb-btn--primary">Get the Complete Growth Combo</a>
+      </div>
+
+      <div class="pb-community-panel__media">
+        <img src="{{ 'plantboost-community.jpg' | asset_url }}" alt="5,000+ Happy Plant Lovers Trusting PlantBoost" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Results & Social Proof",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real plants. Real recovery."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "See how indoor foliage, flowering hibiscus, and stressed balcony plants respond to consistent dual-bottle nutrition."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Results & Social Proof"
+    }
+  ]
+}
+{% endschema %}

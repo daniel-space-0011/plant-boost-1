@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "policy_doc": {
+      "type": "page-policy",
+      "settings": {
+        "policy_type": "refund"
+      }
+    },
+    "newsletter_retention": {
+      "type": "newsletter-retention",
+      "settings": {}
+    }
+  },
+  "order": [
+    "policy_doc",
+    "newsletter_retention"
+  ]
+}

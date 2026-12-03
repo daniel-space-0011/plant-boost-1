@@ -1,0 +1,86 @@
+<section id="newsletter" class="pb-section pb-newsletter-wrap">
+  <div class="pb-container">
+    <div class="pb-newsletter-card">
+      <div class="pb-newsletter-card__content">
+        <span class="pb-pill pb-pill--light">PlantCare Retention Club</span>
+        <h2 class="pb-h2 pb-newsletter-card__title">{{ section.settings.heading }}</h2>
+        <p class="pb-newsletter-card__desc">{{ section.settings.subheading }}</p>
+
+        <ul class="pb-newsletter-perks">
+          <li>15% off your next Complete Growth Combo refill</li>
+          <li>Monthly watering &amp; seasonal feeding reminders</li>
+          <li>Early access to seasonal plant recovery kits</li>
+        </ul>
+      </div>
+
+      <div class="pb-newsletter-card__form-wrap">
+        {% form 'customer', class: 'pb-newsletter-form', data-pb-newsletter-form: '' %}
+          <input type="hidden" name="contact[tags]" value="newsletter,plantboost-retention">
+
+          {% if form.posted_successfully? %}
+            <div class="pb-newsletter-success" role="status">
+              <strong>You’re in the PlantCare Club!</strong>
+              <p>{{ 'sections.newsletter.success' | t }}</p>
+            </div>
+          {% endif %}
+
+          {% if form.errors %}
+            <div class="pb-newsletter-error" role="alert">
+              {{ form.errors | default_errors }}
+            </div>
+          {% endif %}
+
+          <label for="pb-newsletter-email" class="pb-sr-only">Email address</label>
+          <div class="pb-newsletter-input-group">
+            <input
+              id="pb-newsletter-email"
+              type="email"
+              name="contact[email]"
+              value="{{ form.email }}"
+              placeholder="Enter your email address"
+              autocomplete="email"
+              required
+              class="pb-input"
+            >
+            <button type="submit" class="pb-btn pb-btn--accent">
+              {{ section.settings.button_label | default: 'Unlock 15% Off' }}
+            </button>
+          </div>
+          <p class="pb-newsletter-note">Join 5,000+ gardeners. Zero spam — unsubscribe anytime.</p>
+          <div class="pb-newsletter-live-msg" data-pb-newsletter-status hidden></div>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter Retention",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Keep your plants thriving year-round — get 15% off your next refill."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Subscribe for seasonal plant care guides, personalized dosage tips, and subscriber-only refill offers sent straight to your inbox."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Unlock 15% Off"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Retention"
+    }
+  ]
+}
+{% endschema %}

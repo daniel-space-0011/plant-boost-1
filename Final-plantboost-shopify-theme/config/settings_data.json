@@ -1,0 +1,15 @@
+{
+  "current": {
+    "color_bg": "#FAFAF7",
+    "color_surface": "#FFFFFF",
+    "color_surface_muted": "#F2F0E8",
+    "color_ink": "#13241B",
+    "color_ink_muted": "#526158",
+    "color_primary": "#1B5E3A",
+    "color_plum": "#4C2A69",
+    "color_border": "#E4E2D8",
+    "free_shipping_threshold": 499,
+    "currency_symbol": "₹",
+    "support_email": "care@plantboost.store"
+  }
+}

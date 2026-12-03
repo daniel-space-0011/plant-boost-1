@@ -1,0 +1,14 @@
+{%- liquid
+  assign pb_target = settings.primary_product
+  if pb_target == blank or pb_target.title == blank
+    assign pb_target = all_products['plantboost-complete-growth-combo']
+  endif
+  if pb_target == blank or pb_target.title == blank
+    assign pb_target = collections.all.products.first
+  endif
+  if pb_target != blank and pb_target.url != blank
+    echo pb_target.url
+  else
+    echo '/collections/all'
+  endif
+-%}
